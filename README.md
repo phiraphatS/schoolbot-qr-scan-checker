@@ -25,7 +25,7 @@ Each record looks like:
 ```
 
 The page calls `GET /api/lookup?firstname=…&lastname=…`, which returns only the
-one matching record (the title prefix such as นาย / นางสาว is optional in the input).
+matching record(s) — some names appear twice with different IDs (the title prefix such as นาย / นางสาว is optional in the input).
 The full list is never sent to the browser.
 
 ## Deploy (Railway)

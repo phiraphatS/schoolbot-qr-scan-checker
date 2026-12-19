@@ -74,7 +74,9 @@
       display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
       padding: 14px 0; border-bottom: 1px solid #f0f1f4;
     }
-    .row:last-of-type { border-bottom: 0; }
+    .match + .match { margin-top: 12px; padding-top: 12px; border-top: 2px dashed #e5e7eb; }
+    .match .row:last-child { border-bottom: 0; }
+    .note { text-align: center; color: #92400e; background: #fef3c7; border-radius: 10px; padding: 8px 12px; font-size: .9rem; margin: -8px 0 12px; }
     .row span:first-child { color: #6b7280; }
     .row span:last-child { font-weight: 700; font-size: 1.15rem; text-align: right; word-break: break-word; }
     .row.id span:last-child { font-size: 1.6rem; color: #2563eb; letter-spacing: 1px; }
@@ -101,9 +103,7 @@
 
     <section id="resultView" class="result" aria-live="polite">
       <div class="result-head"><span class="badge">✓ พบข้อมูล</span></div>
-      <div class="row id"><span>รหัส (ID)</span><span id="rId"></span></div>
-      <div class="row"><span>ชื่อ (First name)</span><span id="rFirst"></span></div>
-      <div class="row"><span>นามสกุล (Last name)</span><span id="rLast"></span></div>
+      <div id="rows"></div>
       <button type="button" class="secondary" id="againBtn">สแกนอีกครั้ง</button>
     </section>
   </main>
@@ -124,10 +124,31 @@
         const res = await fetch("/api/lookup?" + q);
         if (res.status === 404) { msg.textContent = "ไม่พบข้อมูลนักเรียน"; return; }
         if (!res.ok) throw new Error();
-        const s = await res.json();
-        $("rId").textContent = s.id;
-        $("rFirst").textContent = s.firstname;
-        $("rLast").textContent = s.lastname;
+        const { matches } = await res.json();
+        const rows = $("rows");
+        rows.replaceChildren();
+        if (matches.length > 1) {
+          const n = document.createElement("div");
+          n.className = "note";
+          n.textContent = `พบ ${matches.length} รายการที่ชื่อตรงกัน`;
+          rows.append(n);
+        }
+        for (const s of matches) {
+          const m = document.createElement("div");
+          m.className = "match";
+          for (const [label, value, cls] of [
+            ["รหัส (ID)", s.id, "row id"],
+            ["ชื่อ (First name)", s.firstname, "row"],
+            ["นามสกุล (Last name)", s.lastname || "-", "row"],
+          ]) {
+            const r = document.createElement("div");
+            r.className = cls;
+            const a = document.createElement("span"); a.textContent = label;
+            const b = document.createElement("span"); b.textContent = value;
+            r.append(a, b); m.append(r);
+          }
+          rows.append(m);
+        }
         $("formView").style.display = "none";
         $("resultView").style.display = "block";
       } catch {
