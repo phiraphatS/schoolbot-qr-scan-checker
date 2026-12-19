@@ -1,0 +1,13 @@
+{
+  "name": "schoolbot-qr-scan-checker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Look up a student's ID by first name and last name",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
