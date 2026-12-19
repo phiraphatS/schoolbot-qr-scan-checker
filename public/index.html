@@ -12,7 +12,7 @@
     html, body { margin: 0; height: 100%; }
     body {
       font-family: "Sarabun", system-ui, -apple-system, "Segoe UI", sans-serif;
-      background: linear-gradient(160deg, #e8f0fe 0%, #f4f6fb 100%);
+      background: linear-gradient(180deg, #FB5211 0%, rgba(251, 82, 17, 0.55) 45%, rgba(251, 82, 17, 0) 100%) #fff;
       color: #1f2937;
       min-height: 100dvh;
       display: flex;
@@ -25,7 +25,7 @@
       width: 100%;
       max-width: 460px;
       border-radius: 20px;
-      box-shadow: 0 10px 30px rgba(31, 41, 55, 0.10);
+      box-shadow: 0 12px 36px rgba(120, 40, 8, 0.18);
       padding: 32px 28px;
     }
     h1 { margin: 0 0 4px; font-size: 1.5rem; text-align: center; }
@@ -42,7 +42,7 @@
       outline: none;
       transition: border-color .15s, box-shadow .15s;
     }
-    input:focus { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, .15); }
+    input:focus { border-color: #FB5211; box-shadow: 0 0 0 3px rgba(251, 82, 17, .18); }
     button {
       width: 100%;
       font: inherit;
@@ -51,12 +51,12 @@
       padding: 14px;
       border: 0;
       border-radius: 12px;
-      background: #2563eb;
+      background: #FB5211;
       color: #fff;
       cursor: pointer;
       min-height: 48px;
     }
-    button:hover { background: #1d4ed8; }
+    button:hover { background: #e0440a; }
     button:disabled { opacity: .6; cursor: wait; }
     button.secondary { background: #f3f4f6; color: #1f2937; margin-top: 20px; }
     button.secondary:hover { background: #e5e7eb; }
@@ -70,16 +70,17 @@
       padding: 4px 12px; border-radius: 999px;
     }
     .result-head { text-align: center; margin-bottom: 20px; }
-    .row {
-      display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
-      padding: 14px 0; border-bottom: 1px solid #f0f1f4;
+    .line {
+      display: flex; align-items: baseline; justify-content: center; gap: 10px;
+      white-space: nowrap; overflow-x: auto;
+      background: #fff7f3; border: 1.5px solid #fed7c3; border-radius: 14px;
+      padding: 16px 14px; font-size: clamp(1rem, 4.2vw, 1.3rem); font-weight: 700;
     }
-    .match + .match { margin-top: 12px; padding-top: 12px; border-top: 2px dashed #e5e7eb; }
-    .match .row:last-child { border-bottom: 0; }
+    .line + .line { margin-top: 10px; }
+    .line .id { color: #FB5211; letter-spacing: .5px; }
+    .line .dot { color: #d1d5db; font-weight: 400; }
+    .legend { text-align: center; color: #6b7280; font-size: .85rem; margin-top: 10px; }
     .note { text-align: center; color: #92400e; background: #fef3c7; border-radius: 10px; padding: 8px 12px; font-size: .9rem; margin: -8px 0 12px; }
-    .row span:first-child { color: #6b7280; }
-    .row span:last-child { font-weight: 700; font-size: 1.15rem; text-align: right; word-break: break-word; }
-    .row.id span:last-child { font-size: 1.6rem; color: #2563eb; letter-spacing: 1px; }
     @media (min-width: 768px) {
       .card { max-width: 520px; padding: 44px 40px; }
       h1 { font-size: 1.8rem; }
@@ -134,21 +135,19 @@
           rows.append(n);
         }
         for (const s of matches) {
-          const m = document.createElement("div");
-          m.className = "match";
-          for (const [label, value, cls] of [
-            ["รหัส (ID)", s.id, "row id"],
-            ["ชื่อ (First name)", s.firstname, "row"],
-            ["นามสกุล (Last name)", s.lastname || "-", "row"],
-          ]) {
-            const r = document.createElement("div");
-            r.className = cls;
-            const a = document.createElement("span"); a.textContent = label;
-            const b = document.createElement("span"); b.textContent = value;
-            r.append(a, b); m.append(r);
-          }
-          rows.append(m);
+          const line = document.createElement("div");
+          line.className = "line";
+          const parts = [[s.id, "id"], [s.firstname, ""], [s.lastname || "-", ""]];
+          parts.forEach(([text, cls], i) => {
+            if (i) { const d = document.createElement("span"); d.className = "dot"; d.textContent = "·"; line.append(d); }
+            const el = document.createElement("span"); el.className = cls; el.textContent = text; line.append(el);
+          });
+          rows.append(line);
         }
+        const legend = document.createElement("div");
+        legend.className = "legend";
+        legend.textContent = "รหัส · ชื่อ · นามสกุล";
+        rows.append(legend);
         $("formView").style.display = "none";
         $("resultView").style.display = "block";
       } catch {
