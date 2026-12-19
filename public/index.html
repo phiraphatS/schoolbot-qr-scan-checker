@@ -29,7 +29,8 @@
       padding: 32px 28px;
     }
     h1 { margin: 0 0 4px; font-size: 1.5rem; text-align: center; }
-    .sub { margin: 0 0 24px; text-align: center; color: #6b7280; font-size: 0.95rem; }
+    .sub { margin: 0 0 12px; text-align: center; color: #6b7280; font-size: 0.95rem; }
+    .hint { margin: 0 0 24px; text-align: center; color: #b4400c; background: #fff3ec; border-radius: 10px; padding: 8px 12px; font-size: 0.9rem; }
     label { display: block; font-weight: 600; margin: 0 0 6px; font-size: 0.95rem; }
     input {
       width: 100%;
@@ -92,6 +93,7 @@
     <section id="formView">
       <h1>ตรวจสอบรหัส</h1>
       <p class="sub">กรอกชื่อและนามสกุล แล้วกดสแกน</p>
+      <p class="hint">หมายเหตุ: ไม่ต้องกรอกคำนำหน้า (นาย, นาง, นางสาว ฯลฯ)</p>
       <form id="form" autocomplete="off">
         <label for="firstname">ชื่อ (First name)</label>
         <input id="firstname" name="firstname" placeholder="เช่น อนุวัฒน์" required />
